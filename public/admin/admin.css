@@ -1,3 +1,5 @@
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2'); }
 /* Painel administrativo — mesmo design system do site, otimizado para uso diário no celular */
 .adm { background: var(--off); min-height: 100svh; }
 .adm-loading { min-height: 100svh; display: grid; place-items: center; }

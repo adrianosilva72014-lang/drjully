@@ -141,4 +141,26 @@
     });
   });
   if (lb) lb.addEventListener('click', function (ev) { if (ev.target === lb || ev.target.closest('[data-lb-close]')) closeLb(); });
+  // ---------- Carrossel de resultados ----------
+  var slider = $('[data-slider]');
+  $$('[data-slide]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!slider) return;
+      var card = slider.querySelector('.slide');
+      var step = card ? card.getBoundingClientRect().width + 20 : slider.clientWidth * 0.8;
+      slider.scrollBy({ left: step * Number(b.getAttribute('data-slide')), behavior: 'smooth' });
+    });
+  });
+
+  // ---------- Barra fixa (celular) ----------
+  var dock = $('[data-dock]');
+  var hero = $('.hero');
+  if (dock) {
+    var onDock = function () {
+      var limit = hero ? hero.offsetTop + hero.offsetHeight * 0.6 : 300;
+      dock.classList.toggle('is-on', window.scrollY > limit);
+    };
+    window.addEventListener('scroll', onDock, { passive: true });
+    onDock();
+  }
 })();

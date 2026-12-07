@@ -24,9 +24,9 @@ function createApp() {
       directives: {
         'default-src': ["'self'"],
         'script-src': ["'self'"],
-        'style-src': ["'self'", 'https://fonts.googleapis.com'],
+        'style-src': ["'self'"],
         'style-src-attr': ["'unsafe-inline'"], // atributos style="" (sem risco de execução de script)
-        'font-src': ["'self'", 'https://fonts.gstatic.com'],
+        'font-src': ["'self'"],
         'img-src': ["'self'", 'data:', 'blob:'],
         'connect-src': ["'self'"],
         'frame-ancestors': ["'none'"],
