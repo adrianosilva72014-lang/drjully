@@ -101,7 +101,6 @@ const GALLERY = [
   ['resultado-07', 'Toxina botulínica · glabela', 'resultados'],
   ['resultado-12', 'Toxina botulínica · testa', 'resultados'],
   ['resultado-06', 'Toxina botulínica · região dos olhos', 'resultados'],
-  ['resultado-11', 'Toxina botulínica · testa', 'resultados'],
   ['resultado-05', 'Toxina botulínica · testa e glabela', 'resultados'],
   ['resultado-08', 'Toxina botulínica · testa e glabela', 'resultados'],
   ['resultado-09', 'Toxina botulínica · glabela', 'resultados'],

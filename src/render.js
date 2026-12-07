@@ -36,7 +36,7 @@ function layout({ site, title, description, canonical, ogImage, body, jsonld, bo
 <title>${e(title)}</title>
 <meta name="description" content="${e(description)}">
 <link rel="canonical" href="${e(abs(canonical))}">
-<meta name="theme-color" content="#F7F2EA">
+<meta name="theme-color" content="#FAF9F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
@@ -50,8 +50,7 @@ ${ogImage ? `<meta property="og:image" content="${e(abs(ogImage))}">` : ''}
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v=${ASSET_V}">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
@@ -63,7 +62,7 @@ ${body}
 }
 
 function monogram() {
-  return '<span class="mono" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1"/><text x="24" y="30.5" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="19" font-style="italic" fill="currentColor">JS</text></svg></span>';
+  return '<span class="mono" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1"/><text x="24" y="30.5" text-anchor="middle" font-family="Jost, sans-serif" font-size="15" letter-spacing="1" fill="currentColor">JS</text></svg></span>';
 }
 
 function header(site, { solid = false } = {}) {
@@ -135,7 +134,7 @@ function footer(site, { dock = true } = {}) {
 </footer>
 <button class="fab" data-book aria-label="Falar pelo WhatsApp">${ICON.wa}</button>
 ${dock ? `<div class="dock" data-dock>
-  <a class="btn btn--glass-dark dock__ai" href="/avaliacao">${ICON.spark}<span>Simular com IA</span></a>
+  <a class="btn btn--glass-dark dock__ai" href="/avaliacao"><span>Simular com IA</span></a>
   <button class="btn btn--gold dock__wa" data-book>${ICON.wa}<span>Agendar</span></button>
 </div>` : ''}
 ${bookingSheet()}`;
@@ -199,7 +198,7 @@ function procedureCard(p, site, n) {
     </div>
     <p class="pcard__tag">${e(p.tagline)}</p>
     <div class="pcard__actions">
-      <a class="btn btn--dark btn--sm" href="/avaliacao?p=${e(p.slug)}">${ICON.spark}<span>Quero avaliar meu rosto</span></a>
+      <a class="btn btn--dark btn--sm" href="/avaliacao?p=${e(p.slug)}"><span>Quero avaliar meu rosto</span></a>
       <button class="btn btn--line btn--sm" data-book data-book-proc="${p.id}">${ICON.wa}<span>Consultar e agendar</span></button>
     </div>
   </div>
@@ -235,7 +234,7 @@ async function renderHome() {
   const people2 = people.filter((g) => g.image_id !== site.about_image_id && g.image_id !== site.hero_image_id);
   const portrait2 = people2[1] || people2[0];
   const ctaShot = people2.length > 2 ? people2[people2.length - 1] : null;
-  const mosaic = [...space, ...people2.filter((g) => g !== portrait2 && g !== ctaShot), ...others].slice(0, 5);
+  const mosaic = [...space, ...people2.filter((g) => g !== portrait2 && g !== ctaShot), ...others].slice(0, 4);
   const shot = (g, cls = '') => `<button class="shot ${cls}" data-lightbox="${img(g.image_id)}" data-caption="${e(g.caption)}" aria-label="Ampliar: ${e(g.caption || 'foto')}"><img src="${img(g.image_id, true)}" alt="${e(g.caption || site.brand_name)}" loading="lazy" decoding="async"></button>`;
   const faq = FAQ(site);
 
@@ -248,32 +247,23 @@ ${header(site)}
     <h1 class="display">${h1}</h1>
     <p class="hero__sub">${e(site.hero_subtitle)}</p>
     <div class="hero__actions">
-      <a class="btn btn--gold btn--lg" href="/avaliacao">${ICON.spark}<span>Iniciar minha avaliação</span></a>
+      <a class="btn btn--gold btn--lg" href="/avaliacao"><span>Iniciar minha avaliação</span></a>
       <button class="btn btn--line btn--lg" data-book>${ICON.wa}<span>Agendar pelo WhatsApp</span></button>
     </div>
     <a class="hero__link" href="#procedimentos">Conheça nossos procedimentos ${ICON.arrow}</a>
     <ul class="hero__trust" aria-label="Diferenciais">
-      <li>${ICON.user}<span>Avaliação individual</span></li>
-      <li>${ICON.spark}<span>Simulação com IA</span></li>
-      <li>${ICON.shield}<span>Fotos protegidas (LGPD)</span></li>
+      <li>Avaliação individual</li>
+      <li>Simulação com IA</li>
+      <li>Fotos protegidas (LGPD)</li>
     </ul>
   </div>
   <div class="hero__visual">
-    <div class="arch">
+    <div class="hero__img">
       ${site.hero_image_id ? `<img src="${img(site.hero_image_id)}" alt="${e(site.brand_name)}" fetchpriority="high" decoding="async">` : ''}
     </div>
-    ${portrait2 ? `<div class="hero__mini"><img src="${img(portrait2.image_id, true)}" alt="" loading="lazy" decoding="async"></div>` : ''}
-    <a class="glass-card hero__card" href="/avaliacao">
-      <span class="glass-card__icon">${ICON.spark}</span>
-      <span><b>Veja antes de decidir</b><small>Simulação facial com inteligência artificial</small></span>
-    </a>
-    ${results.length ? `<a class="glass-card hero__card2" href="#resultados"><b>${results.length}</b><small>resultados reais<br>na galeria</small></a>` : ''}
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker__track">
-  ${[0, 1].map(() => procedures.map((p) => `<span>${e(p.name)}</span><i></i>`).join('') + '<span>Naturalidade</span><i></i><span>Protocolos personalizados</span><i></i>').join('')}
-</div></div>
 
 <section class="section" id="procedimentos">
   <header class="section__head reveal">
@@ -287,7 +277,7 @@ ${header(site)}
       <p class="eyebrow eyebrow--light">Em dúvida?</p>
       <h3>Descubra o que combina com o seu rosto</h3>
       <p>Faça a simulação com IA e receba uma prévia ilustrativa antes da sua avaliação.</p>
-      <a class="btn btn--gold" href="/avaliacao">${ICON.spark}<span>Fazer minha simulação</span></a>
+      <a class="btn btn--gold" href="/avaliacao"><span>Fazer minha simulação</span></a>
     </aside>
   </div>
 </section>
@@ -314,21 +304,8 @@ ${results.length ? `
 </section>` : ''}
 
 <section class="section ai" id="simulacao">
-  <div class="ai__visual reveal" aria-hidden="true">
-    <div class="phone">
-      <div class="phone__screen">
-        <div class="phone__top"><span></span></div>
-        <p class="phone__label">Sua simulação está pronta</p>
-        <div class="phone__img">
-          ${procedures[0] && procedures[0].image_id ? `<img src="${img(procedures[0].image_id, true)}" alt="" loading="lazy">` : ''}
-          <span class="phone__tag phone__tag--l">Antes</span><span class="phone__tag phone__tag--r">Depois</span>
-          <span class="phone__line"></span><span class="phone__knob">${ICON.left}${ICON.right}</span>
-        </div>
-        <span class="phone__btn">Solicitar avaliação</span>
-        <span class="phone__btn phone__btn--ghost">Enviar pelo WhatsApp</span>
-      </div>
-    </div>
-    <div class="ai__halo"></div>
+  <div class="ai__visual reveal">
+    ${portrait2 ? `<img src="${img(portrait2.image_id, true)}" alt="" loading="lazy" decoding="async">` : ''}
   </div>
   <div class="ai__text reveal">
     <p class="eyebrow">Experiência exclusiva</p>
@@ -340,18 +317,15 @@ ${results.length ? `
       <li><span>3</span><div><b>Envie suas fotos</b><small>Frontal e laterais, com orientação passo a passo.</small></div></li>
       <li><span>4</span><div><b>Compare antes e depois</b><small>E receba sua simulação pelo WhatsApp.</small></div></li>
     </ol>
-    <a class="btn btn--gold btn--lg" href="/avaliacao">${ICON.spark}<span>Iniciar minha avaliação</span></a>
-    <p class="fine">${ICON.shield} Simulação meramente ilustrativa, não é promessa de resultado nem avaliação clínica. Suas fotos são criptografadas e excluídas automaticamente.</p>
+    <a class="btn btn--gold btn--lg" href="/avaliacao"><span>Iniciar minha avaliação</span></a>
+    <p class="fine">Simulação meramente ilustrativa, não é promessa de resultado nem avaliação clínica. Suas fotos são criptografadas e excluídas automaticamente.</p>
   </div>
 </section>
 
 <section class="about" id="sobre">
   <div class="about__inner">
     <div class="about__media reveal">
-      <div class="arch arch--sm">
-        ${site.about_image_id ? `<img src="${img(site.about_image_id)}" alt="${e(site.brand_name)}" loading="lazy" decoding="async">` : ''}
-      </div>
-      ${site.about_image2_id ? `<img class="about__badge" src="${img(site.about_image2_id, true)}" alt="Logotipo ${e(site.brand_name)}" loading="lazy" decoding="async">` : ''}
+      ${site.about_image_id ? `<img src="${img(site.about_image_id)}" alt="${e(site.brand_name)}" loading="lazy" decoding="async">` : ''}
     </div>
     <div class="about__text reveal">
       <p class="eyebrow">Sobre</p>
@@ -410,7 +384,7 @@ ${mosaic.length ? `
       <p>Fale com a equipe pelo WhatsApp para agendar sua avaliação ou tirar dúvidas. A mensagem já vai pronta.</p>
       <div class="cta__actions">
         <button class="btn btn--gold btn--lg" data-book>${ICON.wa}<span>Agendar pelo WhatsApp</span></button>
-        <a class="btn btn--glass btn--lg" href="/avaliacao">${ICON.spark}<span>Fazer minha simulação</span></a>
+        <a class="btn btn--glass btn--lg" href="/avaliacao"><span>Fazer minha simulação</span></a>
       </div>
       ${(site.address || site.hours) ? `<p class="cta__info">${site.address ? e(site.address) : ''}${site.address && site.hours ? '<br>' : ''}${site.hours ? e(site.hours) : ''}</p>` : ''}
     </div>
@@ -469,7 +443,7 @@ ${header(site, { solid: true })}
       <p>${e(p.description)}</p>
       ${p.details?.length ? `<ul class="checks">${p.details.map((d) => `<li>${e(d)}</li>`).join('')}</ul>` : ''}
       <div class="proc__actions">
-        <a class="btn btn--dark btn--lg" href="/avaliacao?p=${e(p.slug)}">${ICON.spark}<span>Quero avaliar meu rosto</span></a>
+        <a class="btn btn--dark btn--lg" href="/avaliacao?p=${e(p.slug)}"><span>Quero avaliar meu rosto</span></a>
         <button class="btn btn--gold btn--lg" data-book data-book-proc="${p.id}">${ICON.wa}<span>Consultar e agendar</span></button>
       </div>
       <p class="fine">A indicação, a técnica e os resultados dependem de avaliação individual com a profissional.</p>
