@@ -1,0 +1,13 @@
+{
+  "name": "Dra. Jullyana Santana — Estética Avançada",
+  "short_name": "Dra. Jullyana",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E0D0B",
+  "theme_color": "#0E0D0B",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

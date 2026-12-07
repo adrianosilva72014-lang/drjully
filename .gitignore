@@ -1,0 +1,5 @@
+node_modules/
+.env
+.dev-encryption-key
+*.log
+.DS_Store
