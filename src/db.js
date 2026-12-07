@@ -215,7 +215,10 @@ CREATE TABLE IF NOT EXISTS audit_log (
 `;
 
 async function migrate() {
-  if (SCHEMA_NAME) await query(`CREATE SCHEMA IF NOT EXISTS ${SCHEMA_NAME}`);
+  if (SCHEMA_NAME) {
+    const { rowCount } = await query('SELECT 1 FROM pg_namespace WHERE nspname = $1', [SCHEMA_NAME]);
+    if (!rowCount) await query(`CREATE SCHEMA ${SCHEMA_NAME}`);
+  }
   await query(SCHEMA.replace('CREATE EXTENSION IF NOT EXISTS pgcrypto;', ''));
 }
 
